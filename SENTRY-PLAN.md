@@ -29,7 +29,7 @@ Core ledger/room/puzzle logic lives in src/core with zero DOM dependencies and a
 - [x] 2. Implement the double-entry ledger in src/core (post, balance check, statement) with unit tests for balanced/unbalanced postings
 - [x] 3. Implement the seeded RNG and room generator in src/core; test that a seed reproduces the same room
 - [x] 4. Implement the puzzle engine: reconcile, hedge, pay-debt, arbitrage room types, each with a checkable solution validator and tests
-- [ ] 5. Implement the game loop (move, post, hazard, bank) in src/core with tests for insolvency and quarter-close
+- [x] 5. Implement the game loop (move, post, hazard, bank) in src/core with tests for insolvency and quarter-close
 - [ ] 6. Build the browser UI (canvas/DOM) that renders the ledger, room, and statement from core state; wire keyboard/controller input
 - [ ] 7. Add the between-run holdco office (capex shop) and liquidation notice screen
 - [ ] 8. Add deterministic replay: log every posting, replay a seed and verify identical final ledger
