@@ -10,6 +10,7 @@ const fmt = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 const fmtMoney = (dollars: number) => `$${dollars.toFixed(2)}`;
 
 let holdco: HoldcoState = loadHoldco();
+let mode: '1p' | '2p' = '1p';
 let state: GameState = createGame(seedFromUrl(), 4, holdco.owned);
 
 function loadHoldco(): HoldcoState {
@@ -75,8 +76,15 @@ function restart() {
   render();
 }
 
+function toggleMode() {
+  mode = mode === '1p' ? '2p' : '1p';
+  render();
+}
+
 function render() {
   const room = state.rooms[state.roomIndex];
+  $('mode-line').textContent = mode === '2p' ? '2P co-op — P1 keyboard · P2 gamepad' : '1P — keyboard';
+  $('mode-btn').textContent = mode === '2p' ? 'Switch to 1P' : 'Switch to 2P';
   $('seed-line').textContent = `seed: ${state.seed}`;
   $('room-line').textContent = state.phase === 'gameover'
     ? (state.won ? 'All vaults cleared' : 'Liquidation')
@@ -177,15 +185,18 @@ function escapeHtml(s: string): string {
 
 // input
 $('btn-primary').addEventListener('click', doPrimary);
+$('mode-btn').addEventListener('click', toggleMode);
 ($('answer') as HTMLInputElement).addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); doPrimary(); }
 });
 window.addEventListener('keydown', e => {
   if (e.target instanceof HTMLInputElement && e.key !== 'Enter') return;
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doPrimary(); }
+  else if (e.key === '1') { doPrimary(); }
   else if (e.key === '2' && state.phase === 'move') { applyAction(state, { type: 'move' }); render(); }
   else if (e.key === '3' && state.phase === 'hazard') { applyAction(state, { type: 'hazard' }); render(); }
   else if (e.key === '4' && (state.phase === 'bank' || state.phase === 'quarter-close')) { doPrimary(); }
+  else if (e.key === 'p' || e.key === 'P') { toggleMode(); }
 });
 
 // gamepad polling

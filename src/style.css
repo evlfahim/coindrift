@@ -74,3 +74,5 @@ kbd { background: #0b111c; border: 1px solid var(--panel-edge); border-radius: 4
 .liquidation-notice h3 { color: var(--red); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
 
 #replay-fingerprint { font-family: monospace; font-size: 0.75rem; opacity: 0.75; margin-bottom: 0.5rem; word-break: break-all; }
+#mode-line { color: var(--blue); font-size: 0.8rem; margin-left: auto; }
+#mode-btn { background: transparent; color: var(--muted); border: 1px solid var(--panel-edge); padding: 4px 10px; font-size: 0.75rem; font-weight: normal; }
