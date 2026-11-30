@@ -40,10 +40,10 @@ export function createGame(seed: string, roomCount = 4, holdco: string[] = []): 
   addAccount(ledger, { id: 'revenue', name: 'Revenue', type: 'revenue' });
   addAccount(ledger, { id: 'expense', name: 'Expenses', type: 'expense' });
   addAccount(ledger, { id: 'debt', name: 'Debt', type: 'liability' });
-  // opening float: 10000.00
-  post(ledger, 'Opening float', [
+  // opening float: 10000.00 borrowed as a loan (liability)
+  post(ledger, 'Opening float (loan)', [
     { accountId: 'cash', debit: 1000000, credit: 0 },
-    { accountId: 'revenue', debit: 0, credit: 1000000 },
+    { accountId: 'debt', debit: 0, credit: 1000000 },
   ], 0);
   const rooms = generateRooms(seed, roomCount);
   return {

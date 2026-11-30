@@ -130,12 +130,16 @@ export function incomeStatement(ledger: Ledger): IncomeStatement {
 
 // Balance sheet summary: assets vs liabilities+equity.
 export function balanceSheet(ledger: Ledger): { assets: number; liabilities: number; equity: number; balanced: boolean } {
-  let assets = 0, liabilities = 0, equity = 0;
+  let assets = 0, liabilities = 0, equity = 0, revenue = 0, expenses = 0;
   for (const account of ledger.accounts.values()) {
     const bal = accountBalance(ledger, account.id);
     if (account.type === 'asset') assets += bal;
     else if (account.type === 'liability') liabilities += bal;
     else if (account.type === 'equity') equity += bal;
+    else if (account.type === 'revenue') revenue += bal;
+    else if (account.type === 'expense') expenses += bal;
   }
+  // Retained earnings: net income (revenue - expenses) is part of equity.
+  equity += revenue - expenses;
   return { assets, liabilities, equity, balanced: assets === liabilities + equity };
 }

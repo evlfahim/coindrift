@@ -82,3 +82,20 @@ describe('game loop', () => {
     expect(audit(s.ledger).ok).toBe(true);
   });
 });
+
+describe('balance sheet', () => {
+  it('reports balanced:true after a full run', async () => {
+    const { balanceSheet } = await import('../src/core/ledger');
+    let s = createGame('seed-1', 4);
+    let guard = 0;
+    while (s.phase !== 'gameover' && guard++ < 100) {
+      if (s.phase === 'puzzle') applyAction(s, { type: 'solve', answer: expectedSolution(s.rooms[s.roomIndex]) });
+      else if (s.phase === 'move') applyAction(s, { type: 'move' });
+      else if (s.phase === 'hazard') applyAction(s, { type: 'hazard' });
+      else if (s.phase === 'bank') applyAction(s, { type: 'bank' });
+      else if (s.phase === 'quarter-close') applyAction(s, { type: 'next' });
+      else break;
+    }
+    expect(balanceSheet(s.ledger).balanced).toBe(true);
+  });
+});
