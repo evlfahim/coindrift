@@ -25,7 +25,7 @@ TypeScript + Vite + plain Web Canvas/DOM UI, Node test runner (vitest), zero pai
 Core ledger/room/puzzle logic lives in src/core with zero DOM dependencies and a pure API (createGame, applyAction, getStatement). Wrap it as a plugin by importing the core in any host (e.g. a Discord bot, a spreadsheet add-in, or another game) and rendering its state with your own UI; ship as an ESM package with a typed interface.
 
 ## Steps
-- [ ] 1. npm init and install typescript, vite, vitest; add tsconfig and a failing smoke test; run it to confirm the harness works
+- [x] 1. npm init and install typescript, vite, vitest; add tsconfig and a failing smoke test; run it to confirm the harness works
 - [ ] 2. Implement the double-entry ledger in src/core (post, balance check, statement) with unit tests for balanced/unbalanced postings
 - [ ] 3. Implement the seeded RNG and room generator in src/core; test that a seed reproduces the same room
 - [ ] 4. Implement the puzzle engine: reconcile, hedge, pay-debt, arbitrage room types, each with a checkable solution validator and tests

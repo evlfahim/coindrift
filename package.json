@@ -1,0 +1,16 @@
+{
+  "name": "coindrift",
+  "version": "0.1.0",
+  "description": "Browser economy/roguelike: every puzzle is a transaction",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.4",
+    "vitest": "^4.0.18"
+  }
+}
