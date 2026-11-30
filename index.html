@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoinDrift — a ledger roguelike</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">🪙 CoinDrift</div>
+        <div id="seed-line"></div>
+        <div id="room-line"></div>
+      </header>
+
+      <main id="layout">
+        <section id="room-panel" class="panel">
+          <h2 id="room-title">—</h2>
+          <p id="room-desc"></p>
+          <div id="room-params"></div>
+          <div id="puzzle-box">
+            <label for="answer">Your answer ($)</label>
+            <input id="answer" type="number" step="0.01" inputmode="decimal" placeholder="0.00" />
+            <button id="btn-primary">Submit</button>
+          </div>
+          <div id="phase-box"></div>
+          <div id="hazard-meter"></div>
+        </section>
+
+        <section id="ledger-panel" class="panel">
+          <h2>Ledger</h2>
+          <table id="ledger-table">
+            <thead><tr><th>Account</th><th>Balance</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="audit-line"></div>
+        </section>
+
+        <section id="statement-panel" class="panel">
+          <h2>Quarter-Close</h2>
+          <div id="statement"></div>
+          <div id="auditor-note"></div>
+        </section>
+
+        <section id="log-panel" class="panel">
+          <h2>Replay Log</h2>
+          <ol id="log"></ol>
+        </section>
+      </main>
+
+      <footer id="controls-hint">
+        <span><kbd>Enter</kbd>/<kbd>Space</kbd> primary action</span>
+        <span><kbd>1</kbd>–<kbd>4</kbd> quick actions</span>
+        <span>Gamepad: <b>A</b> primary</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

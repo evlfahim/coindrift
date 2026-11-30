@@ -1,0 +1,63 @@
+:root {
+  --bg: #0e1420;
+  --panel: #17202f;
+  --panel-edge: #26334a;
+  --ink: #e8e4d8;
+  --muted: #8b93a7;
+  --gold: #e6b450;
+  --green: #5fd08a;
+  --red: #e06c5f;
+  --blue: #6fa8e6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  min-height: 100vh;
+}
+#app { max-width: 1200px; margin: 0 auto; padding: 16px; }
+#topbar { display: flex; align-items: baseline; gap: 16px; padding: 8px 4px 16px; border-bottom: 1px solid var(--panel-edge); }
+.brand { font-size: 1.6rem; color: var(--gold); letter-spacing: 1px; }
+#seed-line, #room-line { color: var(--muted); font-size: 0.85rem; }
+#layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 10px; padding: 14px; }
+.panel h2 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
+#room-panel { grid-row: span 2; }
+#room-title { font-size: 1.3rem; color: var(--ink); text-transform: none; letter-spacing: 0; }
+#room-desc { color: var(--muted); font-style: italic; }
+#room-params { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
+.param { background: #101826; border: 1px solid var(--panel-edge); border-radius: 6px; padding: 6px 8px; font-size: 0.85rem; }
+.param b { color: var(--gold); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+#puzzle-box { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+#puzzle-box label { font-size: 0.8rem; color: var(--muted); }
+#answer { flex: 1; background: #0b111c; border: 1px solid var(--panel-edge); color: var(--ink); padding: 8px; border-radius: 6px; font-size: 1rem; }
+button { background: var(--gold); color: #1a1206; border: 0; padding: 9px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+#phase-box { margin-top: 8px; font-size: 0.9rem; color: var(--blue); min-height: 1.2em; }
+#hazard-meter { margin-top: 10px; }
+.meter-track { background: #0b111c; border-radius: 6px; height: 14px; overflow: hidden; border: 1px solid var(--panel-edge); }
+.meter-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--gold), var(--red)); transition: width 0.2s; }
+.meter-label { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--panel-edge); }
+th:first-child, td:first-child { text-align: left; }
+td.neg { color: var(--red); }
+td.pos { color: var(--green); }
+#audit-line { margin-top: 8px; font-size: 0.8rem; }
+#audit-line.ok { color: var(--green); }
+#audit-line.bad { color: var(--red); }
+#statement { font-size: 0.9rem; }
+#statement .row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed var(--panel-edge); }
+#statement .total { font-weight: bold; color: var(--gold); border-bottom: 0; }
+#auditor-note { margin-top: 10px; font-style: italic; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 10px; }
+#log-panel { grid-column: 1 / -1; max-height: 220px; overflow-y: auto; }
+#log { list-style: none; padding: 0; margin: 0; font-size: 0.8rem; color: var(--muted); }
+#log li { padding: 3px 0; border-bottom: 1px solid #1d2739; }
+#log li:first-child { color: var(--ink); }
+#controls-hint { display: flex; gap: 18px; justify-content: center; margin-top: 12px; color: var(--muted); font-size: 0.75rem; }
+kbd { background: #0b111c; border: 1px solid var(--panel-edge); border-radius: 4px; padding: 1px 6px; font-family: monospace; }
+.gameover { text-align: center; padding: 30px 10px; }
+.gameover h1 { color: var(--gold); font-size: 2rem; margin: 0 0 10px; }
+.gameover .notice { background: #101826; border: 1px solid var(--red); border-radius: 8px; padding: 14px; margin: 14px auto; max-width: 520px; font-style: italic; }
+@media (max-width: 900px) { #layout { grid-template-columns: 1fr; } #room-panel { grid-row: auto; } }
