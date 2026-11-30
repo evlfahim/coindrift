@@ -34,3 +34,7 @@ Core ledger/room/puzzle logic lives in src/core with zero DOM dependencies and a
 - [x] 7. Add the between-run holdco office (capex shop) and liquidation notice screen
 - [x] 8. Add deterministic replay: log every posting, replay a seed and verify identical final ledger
 - [x] 9. Write the README: how to run locally, how to run tests, and how to wrap src/core as a plugin
+- [ ] 10. Fix pay-debt/ledger posting so liabilities are credited (or the balance sheet accounts for the debt) so balanceSheet reports balanced:true
+- [ ] 11. Add a 'preview' script to package.json (vite preview) to match the README
+- [ ] 12. Implement 1–2 player local co-op and handle the '1' key (and 1–4 puzzle answer keys) in the UI
+- [ ] 13. Resolve the npm install arborist 'edgesOut' error so a clean install works
