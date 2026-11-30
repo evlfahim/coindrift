@@ -3,6 +3,7 @@ import { createGame, applyAction, type GameState, type GameAction } from './core
 import { createHoldco, buyCapex, CAPEX_ITEMS, type HoldcoState } from './core/holdco';
 import { audit, accountBalance, incomeStatement } from './core/ledger';
 import { expectedSolution } from './core/puzzles';
+import { ledgerFingerprint } from './core/replay';
 import type { Room } from './core/rooms';
 
 const fmt = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -161,6 +162,9 @@ function render() {
   } else {
     holdcoPanel.style.display = 'none';
   }
+
+  // replay fingerprint
+  $('replay-fingerprint').textContent = `fingerprint: ${ledgerFingerprint(state.ledger)}`;
 
   // log
   const log = $('log');
