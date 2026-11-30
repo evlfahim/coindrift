@@ -26,7 +26,7 @@ Core ledger/room/puzzle logic lives in src/core with zero DOM dependencies and a
 
 ## Steps
 - [x] 1. npm init and install typescript, vite, vitest; add tsconfig and a failing smoke test; run it to confirm the harness works
-- [ ] 2. Implement the double-entry ledger in src/core (post, balance check, statement) with unit tests for balanced/unbalanced postings
+- [x] 2. Implement the double-entry ledger in src/core (post, balance check, statement) with unit tests for balanced/unbalanced postings
 - [ ] 3. Implement the seeded RNG and room generator in src/core; test that a seed reproduces the same room
 - [ ] 4. Implement the puzzle engine: reconcile, hedge, pay-debt, arbitrage room types, each with a checkable solution validator and tests
 - [ ] 5. Implement the game loop (move, post, hazard, bank) in src/core with tests for insolvency and quarter-close
