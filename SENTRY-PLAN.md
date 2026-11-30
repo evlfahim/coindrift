@@ -37,4 +37,4 @@ Core ledger/room/puzzle logic lives in src/core with zero DOM dependencies and a
 - [x] 10. Fix pay-debt/ledger posting so liabilities are credited (or the balance sheet accounts for the debt) so balanceSheet reports balanced:true
 - [x] 11. Add a 'preview' script to package.json (vite preview) to match the README
 - [x] 12. Implement 1–2 player local co-op and handle the '1' key (and 1–4 puzzle answer keys) in the UI
-- [ ] 13. Resolve the npm install arborist 'edgesOut' error so a clean install works
+- [x] 13. Resolve the npm install arborist 'edgesOut' error so a clean install works
