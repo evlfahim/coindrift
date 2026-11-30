@@ -33,4 +33,4 @@ Core ledger/room/puzzle logic lives in src/core with zero DOM dependencies and a
 - [x] 6. Build the browser UI (canvas/DOM) that renders the ledger, room, and statement from core state; wire keyboard/controller input
 - [x] 7. Add the between-run holdco office (capex shop) and liquidation notice screen
 - [x] 8. Add deterministic replay: log every posting, replay a seed and verify identical final ledger
-- [ ] 9. Write the README: how to run locally, how to run tests, and how to wrap src/core as a plugin
+- [x] 9. Write the README: how to run locally, how to run tests, and how to wrap src/core as a plugin
