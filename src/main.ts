@@ -1,5 +1,6 @@
 // CoinDrift browser UI: renders core state, wires keyboard/gamepad input.
 import { createGame, applyAction, type GameState, type GameAction } from './core/game';
+import { createHoldco, buyCapex, CAPEX_ITEMS, type HoldcoState } from './core/holdco';
 import { audit, accountBalance, incomeStatement } from './core/ledger';
 import { expectedSolution } from './core/puzzles';
 import type { Room } from './core/rooms';
@@ -7,7 +8,19 @@ import type { Room } from './core/rooms';
 const fmt = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 const fmtMoney = (dollars: number) => `$${dollars.toFixed(2)}`;
 
-let state: GameState = createGame(seedFromUrl());
+let holdco: HoldcoState = loadHoldco();
+let state: GameState = createGame(seedFromUrl(), 4, holdco.owned);
+
+function loadHoldco(): HoldcoState {
+  try {
+    const raw = localStorage.getItem('coindrift-holdco');
+    if (raw) return JSON.parse(raw) as HoldcoState;
+  } catch { /* ignore */ }
+  return createHoldco();
+}
+function saveHoldco() {
+  try { localStorage.setItem('coindrift-holdco', JSON.stringify(holdco)); } catch { /* ignore */ }
+}
 
 function seedFromUrl(): string {
   const params = new URLSearchParams(location.search);
@@ -53,7 +66,10 @@ function doPrimary() {
 }
 
 function restart() {
-  state = createGame(seedFromUrl());
+  // bank leftover cash into holdco before starting a new run
+  holdco.banked += state.banked + accountBalance(state.ledger, 'cash');
+  saveHoldco();
+  state = createGame(seedFromUrl(), 4, holdco.owned);
   ($('answer') as HTMLInputElement).value = '';
   render();
 }
@@ -77,7 +93,9 @@ function render() {
       : 'The Receiver has arrived. The ledger does not balance.';
     $('room-params').innerHTML = '';
     answerBox.style.display = 'none';
-    phaseBox.innerHTML = `<div class="gameover"><div class="notice">${state.lastMessage}</div></div>`;
+    phaseBox.innerHTML = state.won
+      ? `<div class="gameover"><div class="notice">${escapeHtml(state.lastMessage)}</div></div>`
+      : `<div class="liquidation-notice"><h3>Liquidation Notice</h3><p>${escapeHtml(state.lastMessage)}</p><p>Banked this run: ${fmt(state.banked)} · Cash on hand: ${fmt(accountBalance(state.ledger, 'cash'))}</p><p>The holdco office is open below — spend your banked fortune on capex, then start a new run.</p></div>`;
     hazard.innerHTML = '';
     btn.textContent = 'New Run';
     btn.disabled = false;
@@ -123,6 +141,26 @@ function render() {
     <div class="row total"><span>Net income</span><span>${fmt(stmt.netIncome)}</span></div>
     <div class="row"><span>Banked</span><span>${fmt(state.banked)}</span></div>`;
   $('auditor-note').textContent = state.auditorNote || 'No quarter-close yet.';
+
+  // holdco office
+  const holdcoPanel = $('holdco-panel');
+  if (state.phase === 'gameover') {
+    holdcoPanel.style.display = 'block';
+    $('holdco-banked').textContent = `Holdco banked: ${fmt(holdco.banked)}`;
+    $('holdco-items').innerHTML = CAPEX_ITEMS.map(item => {
+      const owned = holdco.owned.includes(item.id);
+      const afford = holdco.banked >= item.cost;
+      return `<div class="capex-item ${owned ? 'owned' : ''}"><div class="info"><b>${item.name}</b><small>${item.description}</small></div><button data-capex="${item.id}" ${owned || !afford ? 'disabled' : ''}>${owned ? 'Owned' : fmt(item.cost)}</button></div>`;
+    }).join('');
+    holdcoPanel.querySelectorAll('button[data-capex]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = (b as HTMLButtonElement).dataset.capex!;
+        if (buyCapex(holdco, id)) { saveHoldco(); render(); }
+      });
+    });
+  } else {
+    holdcoPanel.style.display = 'none';
+  }
 
   // log
   const log = $('log');

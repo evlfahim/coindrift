@@ -61,3 +61,14 @@ kbd { background: #0b111c; border: 1px solid var(--panel-edge); border-radius: 4
 .gameover h1 { color: var(--gold); font-size: 2rem; margin: 0 0 10px; }
 .gameover .notice { background: #101826; border: 1px solid var(--red); border-radius: 8px; padding: 14px; margin: 14px auto; max-width: 520px; font-style: italic; }
 @media (max-width: 900px) { #layout { grid-template-columns: 1fr; } #room-panel { grid-row: auto; } }
+#holdco-panel { grid-column: 1 / -1; }
+#holdco-banked { color: var(--gold); font-weight: bold; margin-bottom: 8px; }
+.capex-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--panel-edge); border-radius: 6px; margin-bottom: 6px; background: #101826; }
+.capex-item .info { flex: 1; }
+.capex-item .info b { color: var(--ink); }
+.capex-item .info small { display: block; color: var(--muted); }
+.capex-item button { padding: 5px 10px; font-size: 0.8rem; }
+.capex-item.owned { opacity: 0.55; }
+.capex-item.owned button { background: var(--green); }
+.liquidation-notice { background: #101826; border: 1px solid var(--red); border-radius: 8px; padding: 14px; margin: 14px auto; max-width: 560px; font-style: italic; }
+.liquidation-notice h3 { color: var(--red); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
